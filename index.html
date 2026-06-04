@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Jan Kurdiovský – certifikovaný finanční poradce v Brně. Hypotéky, investice, pojištění. Bezplatná konzultace, výsledky ověřené praxí.">
+<meta property="og:title" content="Jan Kurdiovský — Finanční poradenství">
+<meta property="og:description" content="Certifikovaný finanční poradce v Brně. Hypotéky, investice, pojištění. Bezplatná konzultace.">
+<meta property="og:url" content="https://web.djai.cz">
+<title>Jan Kurdiovský — Finanční poradenství</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:0}
+.hero::before{content:'';position:absolute;top:50%;left:55%;width:700px;height:700px;background:radial-gradient(circle,rgba(153,198,195,.1),transparent 65%);transform:translate(-50%,-50%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-100px;left:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(201,168,76,.06),transparent 70%);pointer-events:none}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;width:100%;max-width:1120px;margin:0 auto;padding:0 40px;position:relative;z-index:2}
+.hero-text h1{font-family:var(--font-head);font-size:clamp(40px,5.5vw,64px);font-weight:800;line-height:1.08;margin-bottom:24px;letter-spacing:-.03em}
+.hero-text h1 em{font-style:italic;font-weight:800}
+.hero-text h1 em .text-gradient-teal{display:inline}
+.hero-sub{font-size:18px;color:var(--gray);line-height:1.7;margin-bottom:36px;max-width:440px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+
+/* Floating Dashboard */
+.hero-float{position:relative;display:flex;flex-direction:column;gap:16px;perspective:1000px}
+.float-card{padding:24px;position:relative}
+.float-card .fc-label{font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:8px}
+.float-card .fc-val{font-family:var(--font-head);font-size:28px;font-weight:800;color:var(--cream)}
+.float-card .fc-val.sm{font-size:20px}
+.float-card .fc-change{font-size:13px;color:var(--teal);font-weight:600;margin-top:4px}
+.float-card .fc-change.gold{color:var(--gold)}
+.fc-1{animation:float 3s ease-in-out infinite alternate}
+.fc-2{animation:float 3.5s ease-in-out 0.5s infinite alternate}
+.fc-3{animation:float 2.8s ease-in-out 1s infinite alternate}
+.float-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* Mini chart SVG */
+.mini-chart{width:100%;height:60px;margin-top:8px}
+.mini-line{fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mini-area{fill:url(#mg);opacity:.15}
+/* Gauge */
+.gauge-ring{fill:none;stroke:var(--card-border);stroke-width:4}
+.gauge-val{fill:none;stroke:var(--teal);stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset 2s}
+
+/* Features grid */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat-card{padding:0;overflow:hidden}
+.feat-mockup{height:180px;background:var(--bg3);border-bottom:1px solid var(--card-border);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.feat-mockup::before{content:'';position:absolute;top:-40px;right:-40px;width:120px;height:120px;background:radial-gradient(circle,rgba(153,198,195,.08),transparent 70%);pointer-events:none}
+.feat-body{padding:24px}
+.feat-body h3{font-family:var(--font-head);font-size:17px;font-weight:700;margin-bottom:6px}
+.feat-body p{font-size:13px;color:var(--gray);line-height:1.7}
+/* Mockup UI elements */
+.mock-bar{height:4px;border-radius:2px;background:var(--card-border)}
+.mock-bar.fill{background:var(--teal)}
+.mock-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.mock-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.mock-text{height:8px;border-radius:4px;background:var(--card-border)}
+.mock-num{font-family:var(--font-head);font-size:24px;font-weight:800;color:var(--cream)}
+.mock-sm{font-size:10px;color:var(--gray)}
+.mock-card{background:rgba(255,255,255,.03);border:1px solid var(--card-border);border-radius:8px;padding:12px;width:80%;max-width:200px}
+
+/* Testimonials */
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.test-card{padding:28px}
+.test-stars{color:var(--gold);font-size:14px;letter-spacing:2px;margin-bottom:12px}
+.test-text{font-size:14px;color:rgba(255,255,255,.6);line-height:1.7;font-style:italic;margin-bottom:16px}
+.test-author{font-size:13px;font-weight:600;color:var(--cream)}
+.test-role{font-size:12px;color:var(--gray)}
+
+/* CTA */
+.cta-section{text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;top:50%;left:50%;width:600px;height:600px;background:radial-gradient(circle,rgba(153,198,195,.06),transparent 65%);transform:translate(-50%,-50%);pointer-events:none}
+.cta-section h2{font-size:clamp(28px,4vw,48px);margin-bottom:12px;letter-spacing:-.02em;position:relative;z-index:2}
+.cta-section p{font-size:16px;color:var(--gray);max-width:440px;margin:0 auto 32px;line-height:1.7;position:relative;z-index:2}
+
+@media(max-width:1024px){.feat-grid,.test-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){
+  .hero-inner{grid-template-columns:1fr;gap:48px;padding-top:120px;padding-bottom:60px}
+  .hero-float{order:-1}
+  .float-row{grid-template-columns:1fr}
+  .feat-grid,.test-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<a class="nav-logo" href="index.html"><div class="nav-mark">JK</div><span class="nav-name">Jan Kurdiovský</span></a>
+<ul class="nav-links"><li><a href="hypoteky.html">Hypotéky</a></li><li><a href="nemovitosti.html">Nemovitosti</a></li><li><a href="investovani.html">Investování</a></li><li><a href="pojisteni.html">Pojištění</a></li><li><a href="balicky.html">Balíčky</a></li><li><a href="o-mne.html">O mně</a></li></ul>
+<div class="nav-right"><a href="klient-login.html" class="btn-portal">Klientský portál</a><a href="rezervace.html" class="btn-reserve">Rezervovat</a></div>
+<button class="hamburger" onclick="document.getElementById('mm').classList.add('open')"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mm"><button class="mobile-close" onclick="this.parentElement.classList.remove('open')">&times;</button><a href="index.html">Domů</a><a href="hypoteky.html">Hypotéky</a><a href="nemovitosti.html">Nemovitosti</a><a href="investovani.html">Investování</a><a href="pojisteni.html">Pojištění</a><a href="balicky.html">Balíčky</a><a href="o-mne.html">O mně</a><a href="klient-login.html">Klientský portál</a><a href="rezervace.html" style="color:var(--gold)">Rezervovat →</a></div>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-inner">
+  <div class="hero-text rv">
+    <h1>Vaše finance.<br><em><span class="text-gradient-teal">Pod kontrolou.</span></em></h1>
+    <p class="hero-sub">Hypotéky, investice a pojištění pro ty, kteří chtějí víc.</p>
+    <div class="hero-btns">
+      <a href="rezervace.html" class="btn btn-teal">Rezervovat konzultaci →</a>
+      <a href="klient-login.html" class="btn btn-outline">Klientský portál</a>
+    </div>
+  </div>
+  <div class="hero-float rv">
+    <!-- Portfolio card -->
+    <div class="card-glass float-card fc-1">
+      <div class="fc-label">Hodnota portfolia</div>
+      <div class="fc-val">+2 847 000 Kč</div>
+      <div class="fc-change">↑ 12.4 % za rok</div>
+      <svg class="mini-chart" viewBox="0 0 200 60" preserveAspectRatio="none">
+        <defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#99C6C3" stop-opacity=".5"/><stop offset="100%" stop-color="#99C6C3" stop-opacity="0"/></linearGradient></defs>
+        <path class="mini-area" d="M0,45 C30,40 50,42 80,30 C110,18 140,22 170,12 L200,8 L200,60 L0,60Z"/>
+        <path class="mini-line" d="M0,45 C30,40 50,42 80,30 C110,18 140,22 170,12 L200,8"/>
+      </svg>
+    </div>
+    <div class="float-row">
+      <!-- Rate card -->
+      <div class="card-glass float-card fc-2">
+        <div class="fc-label">Úroková sazba</div>
+        <div class="fc-val sm">4,89 %</div>
+        <div class="fc-change gold">fixace 5 let</div>
+        <svg width="60" height="60" viewBox="0 0 60 60" style="margin-top:8px">
+          <circle cx="30" cy="30" r="24" class="gauge-ring"/>
+          <circle cx="30" cy="30" r="24" class="gauge-val" stroke-dasharray="150.8" stroke-dashoffset="45" transform="rotate(-90 30 30)"/>
+          <text x="30" y="33" text-anchor="middle" fill="var(--cream)" font-family="Outfit" font-weight="800" font-size="12">70%</text>
+        </svg>
+      </div>
+      <!-- Meeting card -->
+      <div class="card-glass float-card fc-3">
+        <div class="fc-label">Příští schůzka</div>
+        <div class="fc-val sm">15. 4.</div>
+        <div class="fc-change">10:00 — review</div>
+        <div style="display:flex;gap:4px;margin-top:12px">
+          <div style="width:24px;height:24px;border-radius:50%;background:rgba(153,198,195,.15);display:flex;align-items:center;justify-content:center;font-size:10px">📅</div>
+          <div style="width:24px;height:24px;border-radius:50%;background:rgba(201,168,76,.15);display:flex;align-items:center;justify-content:center;font-size:10px">📊</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar rv">
+  <div class="stat-item"><div class="stat-val">250<span>+</span></div><div class="stat-label">spokojených klientů</div></div>
+  <div class="stat-item"><div class="stat-val">850<span>M</span></div><div class="stat-label">objem hypoték (Kč)</div></div>
+  <div class="stat-item"><div class="stat-val">12</div><div class="stat-label">let praxe</div></div>
+  <div class="stat-item"><div class="stat-val">100<span>%</span></div><div class="stat-label">nezávislost</div></div>
+</div>
+
+<!-- FEATURES -->
+<section>
+<div class="container">
+  <div class="section-tag rv">Služby</div>
+  <h2 class="section-title rv">Inteligentní správa financí</h2>
+  <p class="section-sub rv" style="margin-bottom:48px">Všechny vaše finance na jednom místě. Přehledně, transparentně, pod kontrolou.</p>
+  <div class="feat-grid">
+    <a href="hypoteky.html" class="card-glass feat-card rv">
+      <div class="feat-mockup">
+        <div class="mock-card"><div class="mock-sm">Měsíční splátka</div><div class="mock-num" style="color:var(--teal)">17 842 Kč</div><div class="mock-bar" style="margin-top:8px"><div class="mock-bar fill" style="width:65%"></div></div><div style="display:flex;justify-content:space-between;margin-top:4px"><span class="mock-sm">Jistina</span><span class="mock-sm">Úroky</span></div></div>
+      </div>
+      <div class="feat-body"><h3>Hypoteční kalkulačka</h3><p>Srovnání nabídek bank v reálném čase. Spočítejte si splátku za 30 sekund.</p></div>
+    </a>
+    <a href="investovani.html" class="card-glass feat-card rv">
+      <div class="feat-mockup">
+        <div class="mock-card"><div class="mock-sm">Portfolio</div><div class="mock-num">2.3M</div><div style="display:flex;gap:4px;margin-top:6px"><div style="flex:4;height:6px;border-radius:3px;background:var(--teal)"></div><div style="flex:2.5;height:6px;border-radius:3px;background:var(--bg)"></div><div style="flex:2;height:6px;border-radius:3px;background:var(--gold)"></div><div style="flex:1.5;height:6px;border-radius:3px;background:var(--gray)"></div></div></div>
+      </div>
+      <div class="feat-body"><h3>Portfolio tracker</h3><p>Sledujte vývoj investic s automatickými reporty a vizualizacemi.</p></div>
+    </a>
+    <a href="klient-login.html" class="card-glass feat-card rv">
+      <div class="feat-mockup">
+        <div class="mock-card"><div class="mock-row"><div class="mock-dot" style="background:var(--teal)"></div><div class="mock-text" style="width:60%"></div></div><div class="mock-row"><div class="mock-dot" style="background:var(--gold)"></div><div class="mock-text" style="width:80%"></div></div><div class="mock-row"><div class="mock-dot" style="background:var(--teal)"></div><div class="mock-text" style="width:50%"></div></div></div>
+      </div>
+      <div class="feat-body"><h3>Dokumenty</h3><p>Všechny smlouvy, analýzy a reporty bezpečně na jednom místě.</p></div>
+    </a>
+    <a href="rezervace.html" class="card-glass feat-card rv">
+      <div class="feat-mockup">
+        <div class="mock-card"><div class="mock-sm">Příští schůzka</div><div class="mock-num" style="font-size:18px">15. dubna 10:00</div><div style="display:flex;gap:4px;margin-top:8px"><div style="width:20px;height:20px;border-radius:50%;background:rgba(153,198,195,.15);display:flex;align-items:center;justify-content:center;font-size:8px">✓</div><div class="mock-sm" style="display:flex;align-items:center">potvrzeno</div></div></div>
+      </div>
+      <div class="feat-body"><h3>Schůzky</h3><p>Online kalendář s automatickým potvrzením a připomínkami.</p></div>
+    </a>
+    <a href="pojisteni.html" class="card-glass feat-card rv">
+      <div class="feat-mockup">
+        <div class="mock-card"><div class="mock-sm">Pojistné krytí</div><div style="display:flex;gap:6px;margin-top:6px;align-items:end"><div style="width:20px;height:40px;background:var(--teal);border-radius:4px;opacity:.8"></div><div style="width:20px;height:32px;background:var(--teal);border-radius:4px;opacity:.6"></div><div style="width:20px;height:48px;background:var(--teal);border-radius:4px"></div><div style="width:20px;height:28px;background:var(--gold);border-radius:4px;opacity:.7"></div></div></div>
+      </div>
+      <div class="feat-body"><h3>Pojistné krytí</h3><p>Vizuální přehled všech pojistek. Žádné mezery, žádné duplicity.</p></div>
+    </a>
+    <a href="nemovitosti.html" class="card-glass feat-card rv">
+      <div class="feat-mockup">
+        <div class="mock-card"><div class="mock-sm">ROI nemovitost</div><div class="mock-num" style="color:var(--gold)">6.4%</div><div class="mock-bar" style="margin-top:8px"><div class="mock-bar fill" style="width:78%;background:var(--gold)"></div></div></div>
+      </div>
+      <div class="feat-body"><h3>Investiční plán</h3><p>Nemovitosti, ETF, dluhopisy — vše v jednom investičním plánu.</p></div>
+    </a>
+  </div>
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="border-top:1px solid var(--border)">
+<div class="container">
+  <div class="section-tag rv">Reference</div>
+  <h2 class="section-title rv">Co říkají <em style="font-style:italic"><span class="text-gradient-teal">klienti</span></em></h2>
+  <p class="section-sub rv" style="margin-bottom:48px">Reálné zkušenosti lidí, kterým Jan pomohl.</p>
+  <div class="test-grid">
+    <div class="card-glass test-card rv"><div class="test-stars">★★★★★</div><div class="test-text">„Jan nám vyřídil hypotéku za 2 týdny. Srovnal 6 bank a ušetřil nám přes 200 000 Kč na úrocích."</div><div class="test-author">Martin & Petra K.</div><div class="test-role">Hypotéka — byt v Brně</div></div>
+    <div class="card-glass test-card rv"><div class="test-stars">★★★★★</div><div class="test-text">„Díky Janovi jsem koupil svůj první investiční byt. Výnos 6.4% ročně — o vše se stará."</div><div class="test-author">Tomáš V.</div><div class="test-role">Investiční nemovitost</div></div>
+    <div class="card-glass test-card rv"><div class="test-stars">★★★★★</div><div class="test-text">„Konečně mám přehled. Pojištění, investice, hypotéka — vše na jednom místě s jedním člověkem."</div><div class="test-author">Lucie M.</div><div class="test-role">Komplexní finanční plán</div></div>
+  </div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+<div class="container">
+  <div class="section-tag rv" style="justify-content:center">Začněte dnes</div>
+  <h2 class="section-title rv" style="text-align:center">Připraveni na <em style="font-style:italic"><span class="text-gradient-teal">změnu?</span></em></h2>
+  <p class="rv">Nezávazná konzultace trvá 30 minut. Projdeme vaši situaci a navrhneme konkrétní kroky.</p>
+  <a href="rezervace.html" class="btn btn-teal rv">Rezervovat konzultaci →</a>
+</div>
+</section>
+
+<footer><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="nav-logo" href="index.html"><div class="nav-mark">JK</div><span class="nav-name">Jan Kurdiovský</span></a><p>Nezávislý finanční poradce. Hypotéky, investice, pojištění a investiční nemovitosti.</p></div><div class="footer-col"><h4>Služby</h4><a href="hypoteky.html">Hypotéky</a><a href="nemovitosti.html">Nemovitosti</a><a href="investovani.html">Investování</a><a href="pojisteni.html">Pojištění</a><a href="balicky.html">Balíčky</a></div><div class="footer-col"><h4>Informace</h4><a href="o-mne.html">O mně</a><a href="rezervace.html">Rezervace</a><a href="klient-login.html">Klientský portál</a></div><div class="footer-col"><h4>Kontakt</h4><a href="mailto:jan.kurdiovsky@gmail.com">jan.kurdiovsky@gmail.com</a><a href="tel:+420799794670">+420 799 794 670</a></div></div><div class="footer-bottom"><div class="footer-copy">&copy; 2026 Jan Kurdiovský. Všechna práva vyhrazena.</div><div class="footer-legal"><a href="#">Ochrana osobních údajů</a></div></div></div></footer>
+
+<script>
+(function(){
+  const obs=new IntersectionObserver(ee=>{ee.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.1});
+  document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+})();
+</script>
+</body>
+</html>

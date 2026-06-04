@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="cs"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rezervace — Jan Kurdiovský</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.cal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.cal-title{font-family:var(--font-head);font-size:18px;font-weight:700}
+.cal-nav{display:flex;gap:8px}
+.cal-nav button{width:32px;height:32px;border:1px solid var(--card-border);background:var(--card);border-radius:var(--radius);cursor:pointer;font-size:14px;transition:all .3s;color:var(--cream)}
+.cal-nav button:hover{border-color:var(--teal)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-day-name{font-size:11px;font-weight:600;color:var(--gray);padding:8px 0;text-transform:uppercase;letter-spacing:.06em}
+.cal-day{padding:10px 0;font-size:14px;border-radius:var(--radius);cursor:pointer;transition:all .2s;border:1px solid transparent}
+.cal-day:hover{border-color:var(--teal);background:rgba(153,198,195,.04)}
+.cal-day.empty{cursor:default;pointer-events:none}
+.cal-day.past{color:var(--gray-light);pointer-events:none}
+.cal-day.available{color:var(--cream);font-weight:500}
+.cal-day.selected{background:var(--teal);color:var(--bg);font-weight:700;border-color:var(--teal)}
+.cal-day.busy{color:var(--gray-light);text-decoration:line-through;pointer-events:none}
+.time-slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.time-slot{padding:8px 16px;border:1px solid var(--card-border);border-radius:var(--radius);font-size:13px;font-weight:500;cursor:pointer;transition:all .3s;background:var(--card);color:var(--cream)}
+.time-slot:hover{border-color:var(--teal)}
+.time-slot.selected{background:var(--teal);color:var(--bg);border-color:var(--teal);font-weight:700}
+.time-slot.busy{opacity:.3;pointer-events:none;text-decoration:line-through}
+.book-form{padding:36px}
+.book-form h3{font-family:var(--font-head);font-size:20px;font-weight:700;margin-bottom:20px}
+.book-summary{background:var(--bg3);border:1px solid var(--card-border);border-radius:var(--radius);padding:16px;margin-bottom:20px;font-size:14px}
+.book-summary strong{color:var(--teal)}
+.book-success{display:none;text-align:center;padding:40px}
+.book-success.show{display:block}
+.book-success h3{font-family:var(--font-head);font-size:24px;margin-bottom:12px;color:var(--teal)}
+.book-success p{font-size:15px;color:var(--gray);line-height:1.7}
+@media(max-width:768px){.book-grid{grid-template-columns:1fr}}
+</style></head><body>
+<nav><a class="nav-logo" href="index.html"><div class="nav-mark">JK</div><span class="nav-name">Jan Kurdiovský</span></a><ul class="nav-links"><li><a href="hypoteky.html">Hypotéky</a></li><li><a href="nemovitosti.html">Nemovitosti</a></li><li><a href="investovani.html">Investování</a></li><li><a href="pojisteni.html">Pojištění</a></li><li><a href="balicky.html">Balíčky</a></li><li><a href="o-mne.html">O mně</a></li></ul><div class="nav-right"><a href="klient-login.html" class="btn-portal">Klientský portál</a><a href="rezervace.html" class="btn-reserve">Rezervovat</a></div><button class="hamburger" onclick="document.getElementById('mm').classList.add('open')"><span></span><span></span><span></span></button></nav>
+<div class="mobile-menu" id="mm"><button class="mobile-close" onclick="this.parentElement.classList.remove('open')">&times;</button><a href="index.html">Domů</a><a href="hypoteky.html">Hypotéky</a><a href="nemovitosti.html">Nemovitosti</a><a href="investovani.html">Investování</a><a href="pojisteni.html">Pojištění</a><a href="balicky.html">Balíčky</a><a href="o-mne.html">O mně</a><a href="rezervace.html" style="color:var(--gold)">Rezervovat →</a></div>
+
+<div class="page-hero"><div class="container"><h1>Rezervace <em style="font-style:italic"><span class="text-gradient-teal">konzultace</span></em></h1><p>Vyberte termín. 30minutová nezávazná konzultace zdarma.</p></div></div>
+
+<section>
+<div class="container">
+  <div class="book-grid">
+    <div class="rv">
+      <div class="card-glass" style="padding:28px">
+        <div class="cal-header"><div class="cal-title" id="calTitle">Březen 2026</div><div class="cal-nav"><button onclick="calNav(-1)">←</button><button onclick="calNav(1)">→</button></div></div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+      <div class="time-slots" id="timeSlots"></div>
+    </div>
+    <div>
+      <div class="card-glass book-form rv" id="bookForm">
+        <h3>Vaše údaje</h3>
+        <div class="book-summary" id="bookSummary">Vyberte datum a čas v kalendáři.</div>
+        <div class="form-group"><label>Jméno a příjmení *</label><input type="text" id="bName" required></div>
+        <div class="form-group"><label>Email *</label><input type="email" id="bEmail" required></div>
+        <div class="form-group"><label>Telefon *</label><input type="tel" id="bPhone" required></div>
+        <div class="form-group"><label>Co řešíte?</label><select id="bTopic"><option>Hypotéka</option><option>Investiční nemovitost</option><option>Investování</option><option>Pojištění</option><option>Komplexní plán</option><option>Jiné</option></select></div>
+        <div class="form-group"><label>Poznámka</label><textarea id="bNote" placeholder="Cokoliv, co byste chtěl/a zmínit..."></textarea></div>
+        <button class="btn btn-teal" style="width:100%;justify-content:center" onclick="submitBooking()">Rezervovat termín →</button>
+      </div>
+      <div class="book-success" id="bookSuccess">
+        <h3>✓ Rezervace odeslána!</h3>
+        <p>Děkuji za rezervaci. Potvrzení vám přijde na email.</p>
+        <a href="index.html" class="btn btn-outline" style="margin-top:24px">Zpět na úvodní stránku</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="nav-logo" href="index.html"><div class="nav-mark">JK</div><span class="nav-name">Jan Kurdiovský</span></a><p>Nezávislý finanční poradce.</p></div><div class="footer-col"><h4>Služby</h4><a href="hypoteky.html">Hypotéky</a><a href="nemovitosti.html">Nemovitosti</a><a href="investovani.html">Investování</a><a href="pojisteni.html">Pojištění</a></div><div class="footer-col"><h4>Informace</h4><a href="o-mne.html">O mně</a><a href="rezervace.html">Rezervace</a></div><div class="footer-col"><h4>Kontakt</h4><a href="mailto:jan.kurdiovsky@gmail.com">jan.kurdiovsky@gmail.com</a><a href="tel:+420799794670">+420 799 794 670</a></div></div><div class="footer-bottom"><div class="footer-copy">&copy; 2026 Jan Kurdiovský</div></div></div></footer>
+<script>
+(function(){const obs=new IntersectionObserver(ee=>{ee.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.1});document.querySelectorAll('.rv').forEach(el=>obs.observe(el))})();
+const months=['Leden','Únor','Březen','Duben','Květen','Červen','Červenec','Srpen','Září','Říjen','Listopad','Prosinec'];
+const days=['Po','Út','St','Čt','Pá','So','Ne'];
+let curYear=2026,curMonth=2,selDate=null,selTime=null;
+function renderCal(){
+  document.getElementById('calTitle').textContent=months[curMonth]+' '+curYear;
+  const grid=document.getElementById('calGrid');grid.innerHTML='';
+  days.forEach(d=>{const el=document.createElement('div');el.className='cal-day-name';el.textContent=d;grid.appendChild(el)});
+  const first=new Date(curYear,curMonth,1).getDay();const offset=first===0?6:first-1;
+  const total=new Date(curYear,curMonth+1,0).getDate();const today=new Date();
+  for(let i=0;i<offset;i++){const el=document.createElement('div');el.className='cal-day empty';grid.appendChild(el)}
+  for(let d=1;d<=total;d++){const el=document.createElement('div');const date=new Date(curYear,curMonth,d);const isPast=date<new Date(today.getFullYear(),today.getMonth(),today.getDate());const isWE=date.getDay()===0||date.getDay()===6;el.className='cal-day'+(isPast?' past':isWE?' busy':' available');el.textContent=d;if(!isPast&&!isWE)el.onclick=()=>selectDate(d);if(selDate&&selDate.d===d&&selDate.m===curMonth&&selDate.y===curYear)el.classList.add('selected');grid.appendChild(el)}
+}
+function selectDate(d){selDate={d,m:curMonth,y:curYear};selTime=null;renderCal();renderTimes();updateSum()}
+function renderTimes(){const w=document.getElementById('timeSlots');w.innerHTML='';if(!selDate)return;['09:00','09:30','10:00','10:30','11:00','11:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30'].forEach(t=>{const el=document.createElement('div');el.className='time-slot';el.textContent=t;el.onclick=()=>{selTime=t;document.querySelectorAll('.time-slot').forEach(s=>s.classList.remove('selected'));el.classList.add('selected');updateSum()};w.appendChild(el)})}
+function updateSum(){const s=document.getElementById('bookSummary');if(selDate&&selTime)s.innerHTML='<strong>'+selDate.d+'. '+months[selDate.m]+' '+selDate.y+' v '+selTime+'</strong> — 30min konzultace';else if(selDate)s.textContent=selDate.d+'. '+months[selDate.m]+' — vyberte čas';else s.textContent='Vyberte datum a čas v kalendáři.'}
+window.calNav=function(dir){curMonth+=dir;if(curMonth>11){curMonth=0;curYear++}if(curMonth<0){curMonth=11;curYear--}renderCal()};
+window.submitBooking=function(){const n=document.getElementById('bName').value,e=document.getElementById('bEmail').value,p=document.getElementById('bPhone').value,t=document.getElementById('bTopic').value,nt=document.getElementById('bNote').value;if(!n||!e||!p||!selDate||!selTime){alert('Vyplňte všechna pole a vyberte termín.');return}const ds=selDate.d+'. '+months[selDate.m]+' '+selDate.y;const body=encodeURIComponent('Rezervace konzultace\n\nDatum: '+ds+' v '+selTime+'\nJméno: '+n+'\nEmail: '+e+'\nTelefon: '+p+'\nTéma: '+t+'\nPoznámka: '+nt);window.open('mailto:jan.kurdiovsky@gmail.com?subject='+encodeURIComponent('Rezervace — '+n)+'&body='+body);document.getElementById('bookForm').style.display='none';document.getElementById('bookSuccess').classList.add('show')};
+renderCal();
+</script></body></html>

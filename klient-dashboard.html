@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="cs"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard — Jan Kurdiovský</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.dash{display:flex;min-height:100vh}
+.dash-sidebar{width:240px;background:var(--bg2);border-right:1px solid var(--border);padding:24px 0;flex-shrink:0;display:flex;flex-direction:column}
+.dash-logo{display:flex;align-items:center;gap:10px;padding:0 20px;margin-bottom:32px}
+.dash-logo span{font-family:var(--font-head);font-size:14px;font-weight:700}
+.dash-nav{display:flex;flex-direction:column;gap:2px}
+.dash-nav a{display:flex;align-items:center;gap:10px;padding:10px 20px;font-size:14px;color:var(--gray);font-weight:500;transition:all .3s;border-left:2px solid transparent}
+.dash-nav a:hover{color:var(--cream);background:rgba(255,255,255,.02)}
+.dash-nav a.active{color:var(--cream);border-color:var(--teal);background:rgba(153,198,195,.04)}
+.dash-nav a .icon{width:18px;text-align:center;font-size:14px}
+.dash-spacer{flex:1}
+.dash-user{padding:16px 20px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.dash-avatar{width:32px;height:32px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--bg);flex-shrink:0}
+.dash-user-name{font-size:13px;font-weight:600}
+.dash-user-role{font-size:11px;color:var(--gray)}
+.dash-main{flex:1;padding:32px 40px;overflow-y:auto}
+.dash-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+.dash-header h1{font-family:var(--font-head);font-size:24px;font-weight:800}
+.dash-header-sub{font-size:14px;color:var(--gray)}
+.dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.dash-card{padding:24px;position:relative;overflow:hidden}
+.dash-card::before{content:'';position:absolute;top:-30px;right:-30px;width:80px;height:80px;background:radial-gradient(circle,rgba(153,198,195,.06),transparent 70%);pointer-events:none}
+.dash-card h4{font-size:12px;font-weight:600;color:var(--gray);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.dash-card .big{font-family:var(--font-head);font-size:32px;font-weight:800;margin-bottom:4px}
+.dash-card .change{font-size:13px;color:var(--teal);font-weight:600}
+.dash-card.wide{grid-column:span 2}
+.dash-card.full{grid-column:span 3}
+.mini-chart{width:100%;height:64px;margin-top:8px}
+.mini-line{fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mini-area{fill:url(#mg);opacity:.15}
+.dash-doc{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);font-size:14px}
+.dash-doc:last-child{border:none}
+.dash-doc-name{color:var(--cream);font-weight:500}
+.dash-doc-date{color:var(--gray);font-size:12px}
+.dash-doc-dl{color:var(--teal);font-size:12px;font-weight:600;cursor:pointer;transition:color .3s}
+.dash-doc-dl:hover{color:var(--teal-light)}
+.dash-meeting{display:flex;align-items:center;gap:16px;padding:16px;background:rgba(153,198,195,.04);border:1px solid var(--card-border);border-radius:var(--radius);margin-top:12px}
+.dash-meeting-icon{width:40px;height:40px;border-radius:10px;background:rgba(153,198,195,.08);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.dash-meeting-title{font-size:14px;font-weight:600}
+.dash-meeting-date{font-size:12px;color:var(--gray)}
+.progress-wrap{margin-top:12px}
+.progress-bar{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;border-radius:3px;background:linear-gradient(to right,var(--teal),var(--gold))}
+.progress-label{display:flex;justify-content:space-between;margin-top:4px;font-size:11px;color:var(--gray)}
+/* Mobile */
+.dash-toggle{display:none;position:fixed;top:16px;left:16px;z-index:101;width:36px;height:36px;border-radius:var(--radius);background:var(--card);border:1px solid var(--card-border);color:var(--cream);font-size:18px;cursor:pointer}
+@media(max-width:768px){
+  .dash-sidebar{position:fixed;left:-240px;top:0;bottom:0;z-index:100;transition:left .3s}
+  .dash-sidebar.open{left:0}
+  .dash-toggle{display:flex;align-items:center;justify-content:center}
+  .dash-main{padding:20px}
+  .dash-grid{grid-template-columns:1fr}
+  .dash-card.wide,.dash-card.full{grid-column:span 1}
+}
+</style></head><body>
+<button class="dash-toggle" onclick="document.querySelector('.dash-sidebar').classList.toggle('open')">☰</button>
+<div class="dash">
+  <div class="dash-sidebar">
+    <div class="dash-logo"><div class="nav-mark">JK</div><span>Klientský portál</span></div>
+    <div class="dash-nav">
+      <a href="#" class="active"><span class="icon">📊</span>Přehled</a>
+      <a href="#"><span class="icon">📄</span>Dokumenty</a>
+      <a href="#"><span class="icon">💰</span>Portfolio</a>
+      <a href="#"><span class="icon">🏠</span>Hypotéka</a>
+      <a href="#"><span class="icon">🛡</span>Pojištění</a>
+      <a href="#"><span class="icon">📅</span>Schůzky</a>
+      <a href="#"><span class="icon">⚙️</span>Nastavení</a>
+    </div>
+    <div class="dash-spacer"></div>
+    <div class="dash-user">
+      <div class="dash-avatar">MK</div>
+      <div><div class="dash-user-name">Martin Kovář</div><div class="dash-user-role">Balíček Grow</div></div>
+    </div>
+    <a href="klient-login.html" style="padding:12px 20px;font-size:12px;color:var(--gray);transition:color .3s">← Odhlásit</a>
+  </div>
+  <div class="dash-main">
+    <div class="dash-header">
+      <div><h1>Dobrý den, Martine</h1><div class="dash-header-sub">Přehled vašich financí k 3. 3. 2026</div></div>
+      <a href="rezervace.html" class="btn btn-teal" style="font-size:13px;padding:10px 20px">+ Nová schůzka</a>
+    </div>
+    <div class="dash-grid">
+      <!-- Portfolio -->
+      <div class="card-glass dash-card">
+        <h4>Hodnota portfolia</h4>
+        <div class="big" style="color:var(--cream)">2 340 000 Kč</div>
+        <div class="change">↑ +8.3 % za rok</div>
+        <svg class="mini-chart" viewBox="0 0 200 64" preserveAspectRatio="none">
+          <defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#99C6C3" stop-opacity=".5"/><stop offset="100%" stop-color="#99C6C3" stop-opacity="0"/></linearGradient></defs>
+          <path class="mini-area" d="M0,48 C25,44 45,46 75,36 C105,26 135,28 165,18 L200,14 L200,64 L0,64Z"/>
+          <path class="mini-line" d="M0,48 C25,44 45,46 75,36 C105,26 135,28 165,18 L200,14"/>
+        </svg>
+      </div>
+      <!-- Mortgage -->
+      <div class="card-glass dash-card">
+        <h4>Hypotéka — ČSOB</h4>
+        <div class="big" style="font-size:24px">17 842 Kč<span style="font-size:14px;color:var(--gray);font-weight:400"> /měs</span></div>
+        <div style="font-size:13px;color:var(--gray);margin-top:4px">Zbývá: 2 890 000 Kč</div>
+        <div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" style="width:28%"></div></div><div class="progress-label"><span>28 % splaceno</span><span>4,89 % p.a.</span></div></div>
+      </div>
+      <!-- Insurance -->
+      <div class="card-glass dash-card">
+        <h4>Pojistné krytí</h4>
+        <div class="big" style="font-size:24px;color:var(--teal)">✓ Aktivní</div>
+        <div style="font-size:13px;color:var(--gray);margin-top:4px">3 smlouvy · Životní + Majetek + Odpovědnost</div>
+        <div style="font-size:12px;color:var(--gray);margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">Další revize: duben 2026</div>
+      </div>
+      <!-- Documents -->
+      <div class="card-glass dash-card wide">
+        <h4>Dokumenty</h4>
+        <div class="dash-doc"><span class="dash-doc-name">Hypoteční smlouva — ČSOB</span><span class="dash-doc-date">12. 1. 2024</span><span class="dash-doc-dl">↓ PDF</span></div>
+        <div class="dash-doc"><span class="dash-doc-name">Pojistná smlouva — ČPP</span><span class="dash-doc-date">5. 3. 2024</span><span class="dash-doc-dl">↓ PDF</span></div>
+        <div class="dash-doc"><span class="dash-doc-name">Investiční strategie Q4 2025</span><span class="dash-doc-date">1. 10. 2025</span><span class="dash-doc-dl">↓ PDF</span></div>
+        <div class="dash-doc"><span class="dash-doc-name">Daňové přiznání 2025</span><span class="dash-doc-date">28. 2. 2026</span><span class="dash-doc-dl">↓ PDF</span></div>
+      </div>
+      <!-- Meeting -->
+      <div class="card-glass dash-card">
+        <h4>Příští schůzka</h4>
+        <div class="dash-meeting">
+          <div class="dash-meeting-icon">📅</div>
+          <div><div class="dash-meeting-title">Čtvrtletní review</div><div class="dash-meeting-date">15. dubna 2026, 10:00</div></div>
+        </div>
+        <div style="margin-top:16px"><a href="rezervace.html" style="font-size:13px;color:var(--teal);font-weight:600">+ Naplánovat novou schůzku →</a></div>
+      </div>
+      <!-- Portfolio breakdown -->
+      <div class="card-glass dash-card full">
+        <h4>Rozložení portfolia</h4>
+        <div style="display:flex;gap:20px;margin-top:12px;flex-wrap:wrap">
+          <div style="flex:1;min-width:120px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:10px;height:10px;border-radius:3px;background:var(--teal)"></div><span style="font-size:13px">Akcie (ETF)</span><span style="margin-left:auto;font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--teal)">40%</span></div>
+            <div class="progress-bar" style="height:4px"><div class="progress-fill" style="width:40%;background:var(--teal)"></div></div>
+          </div>
+          <div style="flex:1;min-width:120px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:10px;height:10px;border-radius:3px;background:var(--bg3)"></div><span style="font-size:13px">Dluhopisy</span><span style="margin-left:auto;font-family:var(--font-head);font-weight:700;font-size:14px">25%</span></div>
+            <div class="progress-bar" style="height:4px"><div class="progress-fill" style="width:25%;background:var(--gray)"></div></div>
+          </div>
+          <div style="flex:1;min-width:120px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:10px;height:10px;border-radius:3px;background:var(--gold)"></div><span style="font-size:13px">Nemovitostní fondy</span><span style="margin-left:auto;font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--gold)">20%</span></div>
+            <div class="progress-bar" style="height:4px"><div class="progress-fill" style="width:20%;background:var(--gold)"></div></div>
+          </div>
+          <div style="flex:1;min-width:120px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:10px;height:10px;border-radius:3px;background:var(--gray-light)"></div><span style="font-size:13px">Hotovost</span><span style="margin-left:auto;font-family:var(--font-head);font-weight:700;font-size:14px">15%</span></div>
+            <div class="progress-bar" style="height:4px"><div class="progress-fill" style="width:15%;background:var(--gray-light)"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

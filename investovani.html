@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="cs"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Investování — Jan Kurdiovský</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.donut-wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.donut-svg{width:260px;height:260px;margin:0 auto}
+.donut-legend{display:flex;flex-direction:column;gap:16px}
+.donut-leg-item{display:flex;align-items:center;gap:12px;font-size:15px}
+.donut-leg-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+.donut-leg-pct{margin-left:auto;font-family:var(--font-head);font-weight:700;font-size:16px}
+.profiles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.profile-card{padding:28px;transition:all .4s}
+.profile-card:hover{transform:translateY(-4px)}
+.profile-card.active{border-color:var(--teal);box-shadow:0 0 32px rgba(153,198,195,.08)}
+.profile-name{font-family:var(--font-head);font-size:20px;font-weight:700;margin-bottom:4px}
+.profile-return{font-size:14px;color:var(--teal);font-weight:600;margin-bottom:16px}
+.profile-bar{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-bottom:16px;gap:2px}
+.profile-bar div{height:100%;border-radius:2px}
+.profile-desc{font-size:13px;color:var(--gray);line-height:1.6}
+.quiz-wrap{max-width:560px;margin:0 auto;text-align:center}
+.quiz-q{font-family:var(--font-head);font-size:24px;font-weight:700;margin-bottom:24px}
+.quiz-opts{display:flex;flex-direction:column;gap:10px}
+.quiz-opt{padding:16px;border:1px solid var(--card-border);border-radius:var(--radius);cursor:pointer;font-size:15px;font-weight:500;transition:all .3s;background:var(--card)}
+.quiz-opt:hover{border-color:var(--teal);background:rgba(153,198,195,.04)}
+.quiz-step{display:none}.quiz-step.active{display:block;animation:fadeUp .4s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.quiz-result{display:none;text-align:center}.quiz-result.active{display:block;animation:fadeUp .4s forwards}
+.quiz-result-name{font-family:var(--font-head);font-size:36px;font-weight:800;margin:12px 0 8px}
+.quiz-result-desc{font-size:15px;color:var(--gray);line-height:1.7;margin-bottom:24px}
+@media(max-width:768px){.donut-wrap{grid-template-columns:1fr}.profiles-grid{grid-template-columns:1fr}}
+</style></head><body>
+<nav><a class="nav-logo" href="index.html"><div class="nav-mark">JK</div><span class="nav-name">Jan Kurdiovský</span></a><ul class="nav-links"><li><a href="hypoteky.html">Hypotéky</a></li><li><a href="nemovitosti.html">Nemovitosti</a></li><li><a href="investovani.html" class="active">Investování</a></li><li><a href="pojisteni.html">Pojištění</a></li><li><a href="balicky.html">Balíčky</a></li><li><a href="o-mne.html">O mně</a></li></ul><div class="nav-right"><a href="klient-login.html" class="btn-portal">Klientský portál</a><a href="rezervace.html" class="btn-reserve">Rezervovat</a></div><button class="hamburger" onclick="document.getElementById('mm').classList.add('open')"><span></span><span></span><span></span></button></nav>
+<div class="mobile-menu" id="mm"><button class="mobile-close" onclick="this.parentElement.classList.remove('open')">&times;</button><a href="index.html">Domů</a><a href="hypoteky.html">Hypotéky</a><a href="nemovitosti.html">Nemovitosti</a><a href="investovani.html">Investování</a><a href="pojisteni.html">Pojištění</a><a href="balicky.html">Balíčky</a><a href="o-mne.html">O mně</a><a href="rezervace.html" style="color:var(--gold)">Rezervovat →</a></div>
+
+<div class="page-hero"><div class="container"><h1>Investování</h1><p>Portfolia na míru — od konzervativních po růstové strategie. Diverzifikace, rebalancování, transparentní výsledky.</p></div></div>
+
+<section>
+<div class="container">
+  <div class="section-tag rv">Portfolio</div>
+  <h2 class="section-title rv">Rozložení <em style="font-style:italic"><span class="text-gradient-teal">portfolia</span></em></h2>
+  <p class="section-sub rv" style="margin-bottom:36px">Vyvážený profil — typické rozložení pro klienta se středním rizikem.</p>
+  <div class="donut-wrap rv">
+    <div>
+      <svg class="donut-svg" viewBox="0 0 36 36">
+        <circle cx="18" cy="18" r="14" fill="none" stroke="rgba(255,255,255,.03)" stroke-width="4"/>
+        <circle cx="18" cy="18" r="14" fill="none" stroke="#99C6C3" stroke-width="4" stroke-dasharray="40 60" stroke-dashoffset="25" stroke-linecap="round"/>
+        <circle cx="18" cy="18" r="14" fill="none" stroke="#0f1f36" stroke-width="4" stroke-dasharray="25 75" stroke-dashoffset="85" stroke-linecap="round"/>
+        <circle cx="18" cy="18" r="14" fill="none" stroke="#C9A84C" stroke-width="4" stroke-dasharray="20 80" stroke-dashoffset="60" stroke-linecap="round"/>
+        <circle cx="18" cy="18" r="14" fill="none" stroke="#5A6B7D" stroke-width="4" stroke-dasharray="15 85" stroke-dashoffset="40" stroke-linecap="round"/>
+        <text x="18" y="18" text-anchor="middle" dy=".1em" fill="var(--cream)" font-family="Outfit" font-weight="800" font-size="4">100%</text>
+      </svg>
+    </div>
+    <div class="donut-legend">
+      <div class="donut-leg-item"><div class="donut-leg-dot" style="background:var(--teal)"></div>Akcie (ETF)<div class="donut-leg-pct" style="color:var(--teal)">40%</div></div>
+      <div class="donut-leg-item"><div class="donut-leg-dot" style="background:var(--bg3)"></div>Dluhopisy<div class="donut-leg-pct">25%</div></div>
+      <div class="donut-leg-item"><div class="donut-leg-dot" style="background:var(--gold)"></div>Nemovitostní fondy<div class="donut-leg-pct" style="color:var(--gold)">20%</div></div>
+      <div class="donut-leg-item"><div class="donut-leg-dot" style="background:var(--gray-light)"></div>Hotovost / peněžní trh<div class="donut-leg-pct">15%</div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section style="border-top:1px solid var(--border)">
+<div class="container">
+  <div class="section-tag rv">Profily</div>
+  <h2 class="section-title rv">Investiční profily</h2>
+  <div class="profiles-grid">
+    <div class="card-glass profile-card rv"><div class="profile-name">Konzervativní</div><div class="profile-return">3–5 % p.a.</div><div class="profile-bar"><div style="width:20%;background:var(--teal)"></div><div style="width:50%;background:var(--bg3)"></div><div style="width:15%;background:var(--gold)"></div><div style="width:15%;background:var(--gray)"></div></div><div class="profile-desc">Důraz na stabilitu. Dluhopisy a peněžní trh tvoří většinu portfolia.</div></div>
+    <div class="card-glass profile-card active rv"><div class="profile-name">Vyvážený</div><div class="profile-return">5–8 % p.a.</div><div class="profile-bar"><div style="width:40%;background:var(--teal)"></div><div style="width:25%;background:var(--bg3)"></div><div style="width:20%;background:var(--gold)"></div><div style="width:15%;background:var(--gray)"></div></div><div class="profile-desc">Rovnováha růstu a stability. Diverzifikace napříč třídami aktiv.</div></div>
+    <div class="card-glass profile-card rv"><div class="profile-name">Růstový</div><div class="profile-return">8–12 % p.a.</div><div class="profile-bar"><div style="width:65%;background:var(--teal)"></div><div style="width:10%;background:var(--bg3)"></div><div style="width:20%;background:var(--gold)"></div><div style="width:5%;background:var(--gray)"></div></div><div class="profile-desc">Maximální růst v dlouhém horizontu. Vyšší volatilita, vyšší potenciál.</div></div>
+  </div>
+</div>
+</section>
+
+<section style="border-top:1px solid var(--border)">
+<div class="container">
+  <div class="section-tag rv" style="justify-content:center">Quiz</div>
+  <h2 class="section-title rv" style="text-align:center;margin-bottom:36px">Jaký jste <em style="font-style:italic"><span class="text-gradient-teal">investor?</span></em></h2>
+  <div class="quiz-wrap">
+    <div class="quiz-step active" id="qs1"><div class="quiz-q">Jaký je váš investiční horizont?</div><div class="quiz-opts"><div class="quiz-opt" onclick="qNext(1,1)">Do 3 let</div><div class="quiz-opt" onclick="qNext(1,2)">3–10 let</div><div class="quiz-opt" onclick="qNext(1,3)">Více než 10 let</div></div></div>
+    <div class="quiz-step" id="qs2"><div class="quiz-q">Jak reagujete na pokles portfolia o 20 %?</div><div class="quiz-opts"><div class="quiz-opt" onclick="qNext(2,1)">Prodám — nemůžu riskovat</div><div class="quiz-opt" onclick="qNext(2,2)">Počkám — trhy se vrátí</div><div class="quiz-opt" onclick="qNext(2,3)">Přikoupím — je to příležitost</div></div></div>
+    <div class="quiz-step" id="qs3"><div class="quiz-q">Co je pro vás důležitější?</div><div class="quiz-opts"><div class="quiz-opt" onclick="qNext(3,1)">Ochrana kapitálu</div><div class="quiz-opt" onclick="qNext(3,2)">Stabilní růst</div><div class="quiz-opt" onclick="qNext(3,3)">Maximální zhodnocení</div></div></div>
+    <div class="quiz-result" id="qr"><div class="section-tag" style="justify-content:center">Výsledek</div><div class="quiz-result-name text-gradient-teal" id="qrName">Vyvážený</div><div class="quiz-result-desc" id="qrDesc"></div><a href="rezervace.html" class="btn btn-teal">Sestavit portfolio →</a><br><button onclick="qReset()" style="margin-top:16px;background:none;border:1px solid var(--card-border);color:var(--gray);padding:10px 24px;border-radius:var(--radius);cursor:pointer;font-size:13px">Zkusit znovu</button></div>
+  </div>
+</div>
+</section>
+
+<footer><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="nav-logo" href="index.html"><div class="nav-mark">JK</div><span class="nav-name">Jan Kurdiovský</span></a><p>Nezávislý finanční poradce.</p></div><div class="footer-col"><h4>Služby</h4><a href="hypoteky.html">Hypotéky</a><a href="nemovitosti.html">Nemovitosti</a><a href="investovani.html">Investování</a><a href="pojisteni.html">Pojištění</a></div><div class="footer-col"><h4>Informace</h4><a href="o-mne.html">O mně</a><a href="rezervace.html">Rezervace</a></div><div class="footer-col"><h4>Kontakt</h4><a href="mailto:jan.kurdiovsky@gmail.com">jan.kurdiovsky@gmail.com</a><a href="tel:+420799794670">+420 799 794 670</a></div></div><div class="footer-bottom"><div class="footer-copy">&copy; 2026 Jan Kurdiovský</div></div></div></footer>
+<script>
+let qa={};
+function qNext(s,v){qa[s]=v;document.getElementById('qs'+s).classList.remove('active');if(s<3){document.getElementById('qs'+(s+1)).classList.add('active')}else{const sum=qa[1]+qa[2]+qa[3];const p=sum<=5?{name:'Konzervativní',desc:'Portfolio s důrazem na dluhopisy a peněžní trh. Očekávaný výnos 3–5 % p.a.'}:sum<=7?{name:'Vyvážený',desc:'Diverzifikované portfolio. Očekávaný výnos 5–8 % p.a.'}:{name:'Růstový',desc:'Portfolio s převahou akcií. Očekávaný výnos 8–12 % p.a.'};document.getElementById('qrName').textContent=p.name;document.getElementById('qrDesc').textContent=p.desc;document.getElementById('qr').classList.add('active')}}
+function qReset(){qa={};document.getElementById('qr').classList.remove('active');document.querySelectorAll('.quiz-step').forEach(s=>s.classList.remove('active'));document.getElementById('qs1').classList.add('active')}
+(function(){const obs=new IntersectionObserver(ee=>{ee.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.1});document.querySelectorAll('.rv').forEach(el=>obs.observe(el))})();
+</script></body></html>

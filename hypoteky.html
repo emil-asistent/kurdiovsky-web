@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="cs"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hypotéky — Jan Kurdiovský</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.calc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.calc-inputs{padding:36px}
+.calc-results{padding:36px;position:relative;overflow:hidden}
+.calc-results::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(153,198,195,.08),transparent 70%);pointer-events:none}
+.calc-result-big{font-family:var(--font-head);font-size:48px;font-weight:800;color:var(--teal);margin-bottom:4px}
+.calc-result-label{font-size:13px;color:var(--gray);margin-bottom:24px}
+.calc-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
+.calc-row-k{color:var(--gray)}.calc-row-v{font-weight:600}
+.range-group{margin-bottom:24px}
+.range-group label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--cream);margin-bottom:8px}
+.range-group label span{color:var(--teal);font-family:var(--font-head);font-weight:700}
+input[type=range]{width:100%;height:4px;-webkit-appearance:none;background:var(--bg3);border-radius:2px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--teal);cursor:pointer;border:3px solid var(--bg)}
+.gauge-bar{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden;margin:16px 0 8px}
+.gauge-fill{height:100%;background:linear-gradient(to right,var(--teal),var(--gold));border-radius:3px;transition:width .5s}
+.gauge-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--gray)}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px}
+.step-card{text-align:center;padding:28px 16px}
+.step-num{width:44px;height:44px;border-radius:50%;background:rgba(153,198,195,.08);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-family:var(--font-head);font-weight:800;color:var(--teal);font-size:16px;border:1px solid var(--card-border)}
+.step-card h4{font-family:var(--font-head);font-size:15px;font-weight:700;margin-bottom:6px}
+.step-card p{font-size:13px;color:var(--gray);line-height:1.6}
+/* Floating mockup */
+.hero-float-hyp{position:relative}
+.hyp-float{position:absolute;right:-20px;top:50%;transform:translateY(-50%);z-index:2}
+@media(max-width:768px){.calc-wrap{grid-template-columns:1fr}.steps-grid{grid-template-columns:1fr 1fr}.hyp-float{display:none}}
+</style>
+</head><body>
+<nav><a class="nav-logo" href="index.html"><div class="nav-mark">JK</div><span class="nav-name">Jan Kurdiovský</span></a><ul class="nav-links"><li><a href="hypoteky.html" class="active">Hypotéky</a></li><li><a href="nemovitosti.html">Nemovitosti</a></li><li><a href="investovani.html">Investování</a></li><li><a href="pojisteni.html">Pojištění</a></li><li><a href="balicky.html">Balíčky</a></li><li><a href="o-mne.html">O mně</a></li></ul><div class="nav-right"><a href="klient-login.html" class="btn-portal">Klientský portál</a><a href="rezervace.html" class="btn-reserve">Rezervovat</a></div><button class="hamburger" onclick="document.getElementById('mm').classList.add('open')"><span></span><span></span><span></span></button></nav>
+<div class="mobile-menu" id="mm"><button class="mobile-close" onclick="this.parentElement.classList.remove('open')">&times;</button><a href="index.html">Domů</a><a href="hypoteky.html">Hypotéky</a><a href="nemovitosti.html">Nemovitosti</a><a href="investovani.html">Investování</a><a href="pojisteni.html">Pojištění</a><a href="balicky.html">Balíčky</a><a href="o-mne.html">O mně</a><a href="rezervace.html" style="color:var(--gold)">Rezervovat →</a></div>
+
+<div class="page-hero hero-float-hyp">
+  <div class="container">
+    <h1>Hypotéky</h1>
+    <p>Srovnám nabídky všech bank, vyřídím kompletní administrativu a ušetřím vám čas i peníze.</p>
+  </div>
+  <div class="hyp-float">
+    <div class="card-glass float-anim" style="padding:20px;min-width:200px">
+      <div style="font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:.08em;font-weight:600">Aktuální sazba od</div>
+      <div style="font-family:var(--font-head);font-size:32px;font-weight:800;color:var(--teal);margin-top:4px">4,49 %</div>
+      <div style="font-size:12px;color:var(--gray);margin-top:4px">fixace 5 let · ČSOB</div>
+    </div>
+  </div>
+</div>
+
+<section>
+<div class="container">
+  <div class="section-tag rv">Kalkulačka</div>
+  <h2 class="section-title rv">Spočítejte si <em style="font-style:italic"><span class="text-gradient-teal">splátku</span></em></h2>
+  <p class="section-sub rv" style="margin-bottom:36px">Orientační výpočet. Přesnou nabídku připravím na míru.</p>
+  <div class="calc-wrap">
+    <div class="card-glass calc-inputs rv">
+      <div class="range-group"><label>Cena nemovitosti <span id="priceVal">4 000 000 Kč</span></label><input type="range" min="500000" max="15000000" step="100000" value="4000000" id="priceRange" oninput="calcM()"></div>
+      <div class="range-group"><label>Vlastní prostředky <span id="downVal">20 %</span></label><input type="range" min="10" max="80" step="5" value="20" id="downRange" oninput="calcM()"></div>
+      <div class="range-group"><label>Doba splácení <span id="yearVal">25 let</span></label><input type="range" min="5" max="30" step="1" value="25" id="yearRange" oninput="calcM()"></div>
+      <div class="range-group"><label>Úroková sazba <span id="rateVal">4.5 %</span></label><input type="range" min="2" max="8" step="0.1" value="4.5" id="rateRange" oninput="calcM()"></div>
+    </div>
+    <div class="card-glass calc-results rv">
+      <div class="calc-result-big" id="monthly">0 Kč</div>
+      <div class="calc-result-label">měsíční splátka</div>
+      <div class="calc-row"><span class="calc-row-k">Výše hypotéky</span><span class="calc-row-v" id="loanAmt">—</span></div>
+      <div class="calc-row"><span class="calc-row-k">Celkem zaplaceno</span><span class="calc-row-v" id="totalPaid">—</span></div>
+      <div class="calc-row"><span class="calc-row-k">Přeplacení</span><span class="calc-row-v" id="overpay" style="color:var(--gold)">—</span></div>
+      <div class="gauge-bar"><div class="gauge-fill" id="gauge" style="width:50%"></div></div>
+      <div class="gauge-labels"><span>Jistina</span><span>Úroky</span></div>
+      <a href="rezervace.html" class="btn btn-teal" style="width:100%;justify-content:center;margin-top:24px">Chci přesnou nabídku →</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<section style="border-top:1px solid var(--border)">
+<div class="container">
+  <div class="section-tag rv">Proces</div>
+  <h2 class="section-title rv" style="text-align:center">Jak to <em style="font-style:italic"><span class="text-gradient-teal">funguje</span></em></h2>
+  <div class="steps-grid">
+    <div class="card-glass step-card rv"><div class="step-num">1</div><h4>Konzultace</h4><p>Projdeme vaši situaci, příjmy a potřeby. 30 minut zdarma.</p></div>
+    <div class="card-glass step-card rv"><div class="step-num">2</div><h4>Analýza</h4><p>Srovnám nabídky všech bank a najdu nejlepší podmínky.</p></div>
+    <div class="card-glass step-card rv"><div class="step-num">3</div><h4>Vyřízení</h4><p>Kompletní administrativa, komunikace s bankou, podpisy.</p></div>
+    <div class="card-glass step-card rv"><div class="step-num">4</div><h4>Hotovo</h4><p>Peníze na účtu, klíče od bytu. Průběžná péče i po čerpání.</p></div>
+  </div>
+</div>
+</section>
+
+<footer><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="nav-logo" href="index.html"><div class="nav-mark">JK</div><span class="nav-name">Jan Kurdiovský</span></a><p>Nezávislý finanční poradce.</p></div><div class="footer-col"><h4>Služby</h4><a href="hypoteky.html">Hypotéky</a><a href="nemovitosti.html">Nemovitosti</a><a href="investovani.html">Investování</a><a href="pojisteni.html">Pojištění</a></div><div class="footer-col"><h4>Informace</h4><a href="o-mne.html">O mně</a><a href="rezervace.html">Rezervace</a></div><div class="footer-col"><h4>Kontakt</h4><a href="mailto:jan.kurdiovsky@gmail.com">jan.kurdiovsky@gmail.com</a><a href="tel:+420799794670">+420 799 794 670</a></div></div><div class="footer-bottom"><div class="footer-copy">&copy; 2026 Jan Kurdiovský</div></div></div></footer>
+
+<script>
+function fmt(n){return n.toLocaleString('cs-CZ')+' Kč'}
+function calcM(){const p=+document.getElementById('priceRange').value,d=+document.getElementById('downRange').value,y=+document.getElementById('yearRange').value,r=+document.getElementById('rateRange').value;document.getElementById('priceVal').textContent=fmt(p);document.getElementById('downVal').textContent=d+' %';document.getElementById('yearVal').textContent=y+' let';document.getElementById('rateVal').textContent=r.toFixed(1)+' %';const l=p*(1-d/100),mr=r/100/12,n=y*12,m=mr>0?l*(mr*Math.pow(1+mr,n))/(Math.pow(1+mr,n)-1):l/n,t=m*n,o=t-l;document.getElementById('loanAmt').textContent=fmt(Math.round(l));document.getElementById('monthly').textContent=fmt(Math.round(m));document.getElementById('totalPaid').textContent=fmt(Math.round(t));document.getElementById('overpay').textContent=fmt(Math.round(o));document.getElementById('gauge').style.width=Math.round(l/t*100)+'%'}
+calcM();
+(function(){const obs=new IntersectionObserver(ee=>{ee.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.1});document.querySelectorAll('.rv').forEach(el=>obs.observe(el))})();
+</script>
+</body></html>

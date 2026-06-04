@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="cs"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pojištění — Jan Kurdiovský</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.shield-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.shield-visual{position:relative;width:300px;height:300px;margin:0 auto}
+.shield-ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--card-border)}
+.shield-ring.inner{inset:30px;border-color:rgba(153,198,195,.2)}
+.shield-ring.core{inset:60px;border-color:var(--teal);background:rgba(153,198,195,.03);box-shadow:0 0 40px rgba(153,198,195,.06)}
+.shield-center{position:absolute;inset:80px;display:flex;align-items:center;justify-content:center;font-size:48px}
+.shield-label{position:absolute;padding:8px 14px;font-size:12px;font-weight:600;white-space:nowrap}
+.shield-label.a{top:2%;left:50%;transform:translateX(-50%)}.shield-label.b{top:40%;right:-30px}.shield-label.c{bottom:2%;left:50%;transform:translateX(-50%)}.shield-label.d{top:40%;left:-30px}
+.types-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:768px){.shield-grid{grid-template-columns:1fr}.types-grid{grid-template-columns:1fr}.shield-visual{width:240px;height:240px}.shield-ring.inner{inset:24px}.shield-ring.core{inset:48px}.shield-center{inset:64px;font-size:36px}}
+</style></head><body>
+<nav><a class="nav-logo" href="index.html"><div class="nav-mark">JK</div><span class="nav-name">Jan Kurdiovský</span></a><ul class="nav-links"><li><a href="hypoteky.html">Hypotéky</a></li><li><a href="nemovitosti.html">Nemovitosti</a></li><li><a href="investovani.html">Investování</a></li><li><a href="pojisteni.html" class="active">Pojištění</a></li><li><a href="balicky.html">Balíčky</a></li><li><a href="o-mne.html">O mně</a></li></ul><div class="nav-right"><a href="klient-login.html" class="btn-portal">Klientský portál</a><a href="rezervace.html" class="btn-reserve">Rezervovat</a></div><button class="hamburger" onclick="document.getElementById('mm').classList.add('open')"><span></span><span></span><span></span></button></nav>
+<div class="mobile-menu" id="mm"><button class="mobile-close" onclick="this.parentElement.classList.remove('open')">&times;</button><a href="index.html">Domů</a><a href="hypoteky.html">Hypotéky</a><a href="nemovitosti.html">Nemovitosti</a><a href="investovani.html">Investování</a><a href="pojisteni.html">Pojištění</a><a href="balicky.html">Balíčky</a><a href="o-mne.html">O mně</a><a href="rezervace.html" style="color:var(--gold)">Rezervovat →</a></div>
+
+<div class="page-hero"><div class="container"><h1>Pojištění</h1><p>Komplexní ochrana bez mezer. Životní, majetkové, odpovědnostní — vše propojené.</p></div></div>
+
+<section>
+<div class="container">
+  <div class="shield-grid">
+    <div class="rv">
+      <div class="section-tag">Ochranný systém</div>
+      <h2 class="section-title">Kompletní <em style="font-style:italic"><span class="text-gradient-teal">krytí</span></em></h2>
+      <p class="section-sub" style="margin-bottom:32px">Analyzuji vaši situaci a navrhnu pojistný plán bez duplicit a zbytečných nákladů.</p>
+      <a href="rezervace.html" class="btn btn-teal">Analyzovat rizika →</a>
+    </div>
+    <div class="shield-visual rv">
+      <div class="shield-ring"></div><div class="shield-ring inner"></div><div class="shield-ring core"></div>
+      <div class="shield-center">🛡</div>
+      <div class="card-glass shield-label a float-anim" style="color:var(--teal)">Život & zdraví</div>
+      <div class="card-glass shield-label b float-anim" style="color:var(--gold);animation-delay:.5s">Majetek</div>
+      <div class="card-glass shield-label c float-anim" style="color:var(--teal-light);animation-delay:1s">Odpovědnost</div>
+      <div class="card-glass shield-label d float-anim" style="color:var(--cream);animation-delay:1.5s">Příjmy</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section style="border-top:1px solid var(--border)">
+<div class="container">
+  <div class="section-tag rv">Typy pojištění</div>
+  <h2 class="section-title rv">Co všechno zajistím</h2>
+  <p class="section-sub rv" style="margin-bottom:36px">Každý typ řeším s ohledem na celkový finanční plán.</p>
+  <div class="types-grid">
+    <div class="card-glass card rv"><div class="card-icon" style="background:rgba(153,198,195,.08)">❤️</div><h3>Životní pojištění</h3><p>Rizikové i investiční. Ochrana rodiny, krytí úvěrů, zajištění příjmu.</p></div>
+    <div class="card-glass card rv"><div class="card-icon" style="background:rgba(201,168,76,.08)">🏠</div><h3>Pojištění majetku</h3><p>Nemovitosti, domácnosti, vozidla. Správné limity, žádné podpojištění.</p></div>
+    <div class="card-glass card rv"><div class="card-icon" style="background:rgba(153,198,195,.08)">⚖️</div><h3>Odpovědnost</h3><p>Občanská i profesní odpovědnost. Ochrana před nečekanými škodami.</p></div>
+  </div>
+</div>
+</section>
+
+<footer><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="nav-logo" href="index.html"><div class="nav-mark">JK</div><span class="nav-name">Jan Kurdiovský</span></a><p>Nezávislý finanční poradce.</p></div><div class="footer-col"><h4>Služby</h4><a href="hypoteky.html">Hypotéky</a><a href="nemovitosti.html">Nemovitosti</a><a href="investovani.html">Investování</a><a href="pojisteni.html">Pojištění</a></div><div class="footer-col"><h4>Informace</h4><a href="o-mne.html">O mně</a><a href="rezervace.html">Rezervace</a></div><div class="footer-col"><h4>Kontakt</h4><a href="mailto:jan.kurdiovsky@gmail.com">jan.kurdiovsky@gmail.com</a><a href="tel:+420799794670">+420 799 794 670</a></div></div><div class="footer-bottom"><div class="footer-copy">&copy; 2026 Jan Kurdiovský</div></div></div></footer>
+<script>(function(){const obs=new IntersectionObserver(ee=>{ee.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.1});document.querySelectorAll('.rv').forEach(el=>obs.observe(el))})()</script>
+</body></html>
